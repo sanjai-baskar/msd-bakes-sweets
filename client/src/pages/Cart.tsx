@@ -57,7 +57,7 @@ export function Cart() {
   return (
     <>
       <Helmet>
-        <title>Your Basket · Crumb &amp; Co.</title>
+        <title>Your Basket · MSD Bakes and Sweets</title>
       </Helmet>
 
       <Container className="py-8">

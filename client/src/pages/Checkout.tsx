@@ -36,7 +36,7 @@ export function Checkout() {
   const [line1, setLine1] = useState('');
   const [line2, setLine2] = useState('');
   const [city, setCity] = useState('Karur');
-  const [pincode, setPincode] = useState('639001');
+  const [pincode, setPincode] = useState('621301');
   const [landmark, setLandmark] = useState('');
   const [scheduledFor, setScheduledFor] = useState(() => getDefaultScheduledSlot(24));
   const [paymentMethod, setPaymentMethod] = useState<'cod' | 'upi'>('cod');
@@ -184,7 +184,7 @@ export function Checkout() {
   return (
     <>
       <Helmet>
-        <title>Checkout · Crumb &amp; Co.</title>
+        <title>Checkout · MSD Bakes and Sweets</title>
       </Helmet>
 
       <Container className="py-8">
@@ -331,7 +331,7 @@ export function Checkout() {
                 3. Preferred Date &amp; Time
               </h2>
               <Input
-                label="Delivery / Pickup date & time (9:00 AM – 9:00 PM)"
+                label="Delivery / Pickup date & time (6:00 AM – 11:00 PM)"
                 type="datetime-local"
                 required
                 value={scheduledFor}

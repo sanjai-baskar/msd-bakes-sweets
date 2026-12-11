@@ -33,7 +33,7 @@ export function ProductList() {
   return (
     <>
       <Helmet>
-        <title>Products · Crumb &amp; Co. Admin</title>
+        <title>Products · MSD Bakes and Sweets</title>
       </Helmet>
 
       <div className="space-y-5">

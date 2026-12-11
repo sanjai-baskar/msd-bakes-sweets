@@ -121,7 +121,7 @@ export function ProofReview() {
   return (
     <>
       <Helmet>
-        <title>Review Proof {order.orderNumber} · Crumb &amp; Co.</title>
+        <title>Review Proof {order.orderNumber} · MSD Bakes and Sweets</title>
       </Helmet>
 
       <div className="space-y-5">

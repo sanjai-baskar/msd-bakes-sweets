@@ -33,7 +33,7 @@ export function Dashboard() {
   return (
     <>
       <Helmet>
-        <title>Dashboard · Crumb &amp; Co. Admin</title>
+        <title>Dashboard · MSD Bakes and Sweets</title>
       </Helmet>
 
       <div className="space-y-6">

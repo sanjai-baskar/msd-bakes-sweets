@@ -16,7 +16,7 @@ export function Branches() {
   return (
     <>
       <Helmet>
-        <title>Our Branches · Crumb &amp; Co.</title>
+        <title>Our Branches · MSD Bakes and Sweets</title>
       </Helmet>
 
       <Container className="py-10 space-y-6">
@@ -51,7 +51,7 @@ export function Branches() {
                 </p>
                 <p className="flex items-center gap-2 text-sm text-cocoa-700">
                   <Clock className="h-4 w-4 text-sage-500 shrink-0" />
-                  <span>Open daily · 09:00 AM – 09:00 PM</span>
+                  <span>Open daily · 6:00 AM – 11:00 PM</span>
                 </p>
                 <div className="rounded-control bg-cream-100 p-3 text-xs text-cocoa-700 space-y-1">
                   <p>

@@ -41,13 +41,13 @@ export function AdminLogin() {
   return (
     <>
       <Helmet>
-        <title>Staff &amp; Admin Login · Crumb &amp; Co.</title>
+        <title>Staff &amp; Admin Login · MSD Bakes and Sweets</title>
       </Helmet>
 
       <Container className="py-16 max-w-md">
         <div className="mb-6 text-center">
           <Link to="/" className="font-display text-2xl font-bold text-cocoa-900">
-            Crumb &amp; Co.
+            MSD Bakes and Sweets
           </Link>
           <h1 className="mt-2 font-display text-3xl font-bold text-cocoa-900">
             Staff &amp; Admin Portal

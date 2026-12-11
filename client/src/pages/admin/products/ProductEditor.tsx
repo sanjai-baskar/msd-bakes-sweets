@@ -198,7 +198,7 @@ export function ProductEditor() {
   return (
     <>
       <Helmet>
-        <title>{isNew ? 'New Product' : `Edit ${name || 'Product'}`} · Crumb &amp; Co.</title>
+        <title>{isNew ? 'New Product' : `Edit ${name || 'Product'}`} · MSD Bakes and Sweets</title>
       </Helmet>
 
       <form onSubmit={handleSave} className="max-w-4xl space-y-6">

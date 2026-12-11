@@ -103,7 +103,7 @@ export function OrderBoard() {
   return (
     <>
       <Helmet>
-        <title>Orders · Crumb &amp; Co. Admin</title>
+        <title>Orders · MSD Bakes and Sweets</title>
       </Helmet>
 
       <div className="space-y-5">

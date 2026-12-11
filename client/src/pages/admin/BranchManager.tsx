@@ -61,7 +61,7 @@ export function BranchManager() {
   return (
     <>
       <Helmet>
-        <title>Branches · Crumb &amp; Co. Admin</title>
+        <title>Branches · MSD Bakes and Sweets</title>
       </Helmet>
 
       <div className="max-w-5xl space-y-6">

@@ -16,12 +16,12 @@ export function Settings() {
     queryFn: fetchAdminSettings
   });
 
-  const [brandName, setBrandName] = useState('Crumb & Co.');
+  const [brandName, setBrandName] = useState('MSD Bakes and Sweets');
   const [gstPercent, setGstPercent] = useState('5');
   const [egglessRs, setEgglessRs] = useState('100');
   const [minOrderRs, setMinOrderRs] = useState('300');
   const [upiId, setUpiId] = useState('bakery@upi');
-  const [payeeName, setPayeeName] = useState('Crumb & Co. Bakery');
+  const [payeeName, setPayeeName] = useState('MSD Bakes and Sweets');
   const [upiWindowMins, setUpiWindowMins] = useState('30');
   const [maxAttempts, setMaxAttempts] = useState('3');
   const [leadTimeHours, setLeadTimeHours] = useState('24');
@@ -30,12 +30,12 @@ export function Settings() {
 
   useEffect(() => {
     if (!settings) return;
-    setBrandName(settings.brandName || 'Crumb & Co.');
+    setBrandName(settings.brandName || 'MSD Bakes and Sweets');
     setGstPercent(String(settings.gstPercent ?? 5));
     setEgglessRs(String(Math.round((settings.egglessSurchargePerKg ?? 10000) / 100)));
     setMinOrderRs(String(Math.round((settings.minOrderAmount ?? 30000) / 100)));
     setUpiId(settings.upi?.id || 'bakery@upi');
-    setPayeeName(settings.upi?.payeeName || 'Crumb & Co. Bakery');
+    setPayeeName(settings.upi?.payeeName || 'MSD Bakes and Sweets');
     setUpiWindowMins(String(settings.upiProofWindowMinutes ?? 30));
     setMaxAttempts(String(settings.maxProofAttempts ?? 3));
     setLeadTimeHours(String(settings.leadTimeHours ?? 24));
@@ -75,7 +75,7 @@ export function Settings() {
   return (
     <>
       <Helmet>
-        <title>Settings · Crumb &amp; Co. Admin</title>
+        <title>Settings · MSD Bakes and Sweets</title>
       </Helmet>
 
       <form

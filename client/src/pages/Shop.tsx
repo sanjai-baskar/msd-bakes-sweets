@@ -71,7 +71,7 @@ export function Shop() {
     <>
       <Helmet>
         <title>
-          {activeCategoryObj ? `${activeCategoryObj.name} — Menu` : 'Bakery Menu'} · Crumb &amp; Co.
+          {activeCategoryObj ? `${activeCategoryObj.name} — Menu` : 'Bakery Menu'} · MSD Bakes and Sweets
         </title>
       </Helmet>
 

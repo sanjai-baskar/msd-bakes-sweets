@@ -38,7 +38,7 @@ export function MobileNav() {
     <Drawer
       open={open}
       onClose={() => setOpen(false)}
-      title={config?.brandName || 'Crumb & Co.'}
+      title={config?.brandName || 'MSD Bakes and Sweets'}
       side="left"
     >
       <div className="flex flex-col gap-5 p-5">

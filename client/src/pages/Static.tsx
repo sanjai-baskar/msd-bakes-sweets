@@ -6,15 +6,16 @@ export function StaticPage({ type }: { type: 'about' | 'contact' | 'terms' | 'pr
     about: {
       title: 'Our Story',
       body: [
-        'Crumb & Co. began with a single deck oven and a simple promise: bake everything from scratch every morning using real butter, fresh dairy cream and honest local ingredients.',
-        'Today we serve families across Karur from three neighbourhood kitchens — Main Street, Market Road and Bypass Junction — with custom celebration cakes, flaky puffs and gift hampers.'
+        'MSD Bakes and Sweets began with a single deck oven and a simple promise: bake everything from scratch every morning using real butter, fresh dairy cream and honest local ingredients.',
+        'Located at Mylampatty, Karur - 621301 and serving families across Karur daily from 6:00 AM to 11:00 PM with custom celebration cakes, flaky puffs, traditional sweets and gift hampers.'
       ]
     },
     contact: {
       title: 'Contact Us',
       body: [
-        'Have a custom cake request or a question about an order? Reach our Main Street kitchen at +91 90000 00001 between 9:00 AM and 9:00 PM daily.',
-        'For bulk corporate or festive hamper orders, please call at least 48 hours ahead.'
+        'Address: Mylampatty, Karur - 621301. Open daily from 6:00 AM to 11:00 PM.',
+        'Phone: +91 98765 43210 · Email: msdbacks@gmail.com.',
+        'For custom celebration cakes or bulk festive hamper orders, feel free to call or write to us anytime.'
       ]
     },
     terms: {
@@ -38,7 +39,7 @@ export function StaticPage({ type }: { type: 'about' | 'contact' | 'terms' | 'pr
   return (
     <>
       <Helmet>
-        <title>{doc.title} · Crumb &amp; Co.</title>
+        <title>{doc.title} · MSD Bakes and Sweets</title>
       </Helmet>
 
       <Container className="py-12 max-w-3xl space-y-4">

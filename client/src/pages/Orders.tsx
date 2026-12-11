@@ -35,7 +35,7 @@ export function Orders() {
   return (
     <>
       <Helmet>
-        <title>My Orders · Crumb &amp; Co.</title>
+        <title>My Orders · MSD Bakes and Sweets</title>
       </Helmet>
 
       <Container className="py-8 max-w-4xl space-y-6">

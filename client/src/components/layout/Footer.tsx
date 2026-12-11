@@ -13,7 +13,7 @@ export function Footer() {
     queryFn: fetchBranches
   });
 
-  const brandName = config?.brandName || 'Crumb & Co.';
+  const brandName = config?.brandName || 'MSD Bakes and Sweets';
 
   return (
     <footer className="mt-16 border-t border-line bg-cream-100">
@@ -22,8 +22,19 @@ export function Footer() {
           <div>
             <p className="font-display text-xl font-bold text-cocoa-900">{brandName}</p>
             <p className="mt-2 text-sm text-cocoa-700">
-              Small-batch cakes, warm pastries, and gift boxes baked fresh daily across our 3 Karur
-              kitchens.
+              Small-batch cakes, warm pastries, and sweets baked fresh daily in Karur.
+            </p>
+            <p className="mt-2 text-xs text-cocoa-700">
+              Mylampatty, Karur - 621301 · 6 AM – 11 PM (Daily)
+            </p>
+            <p className="mt-1 text-xs text-cocoa-900 font-medium">
+              <a href="tel:+919876543210" className="hover:underline">
+                +91 98765 43210
+              </a>{' '}
+              ·{' '}
+              <a href="mailto:msdbacks@gmail.com" className="hover:underline">
+                msdbacks@gmail.com
+              </a>
             </p>
           </div>
 

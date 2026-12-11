@@ -35,7 +35,7 @@ export function Header() {
   }, [branchId, branches, setBranchId]);
 
   const totalItems = items.reduce((sum, i) => sum + i.quantity, 0);
-  const brandName = config?.brandName || 'Crumb & Co.';
+  const brandName = config?.brandName || 'MSD Bakes and Sweets';
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `px-2 py-1.5 text-sm font-medium rounded-control transition-colors ${

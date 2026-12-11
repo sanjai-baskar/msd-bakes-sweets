@@ -72,7 +72,7 @@ export function OrderTracking() {
     return (
       <>
         <Helmet>
-          <title>Track Your Order · Crumb &amp; Co.</title>
+          <title>Track Your Order · MSD Bakes and Sweets</title>
         </Helmet>
         <Container className="py-10 max-w-md">
           <h1 className="font-display text-3xl font-bold text-cocoa-900">Track your order</h1>
@@ -140,7 +140,7 @@ export function OrderTracking() {
   return (
     <>
       <Helmet>
-        <title>Order {order.orderNumber} · Crumb &amp; Co.</title>
+        <title>Order {order.orderNumber} · MSD Bakes and Sweets</title>
       </Helmet>
 
       <Container className="py-8 max-w-4xl space-y-6">

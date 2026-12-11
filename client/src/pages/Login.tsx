@@ -32,7 +32,7 @@ export function Login() {
   return (
     <>
       <Helmet>
-        <title>Sign In · Crumb &amp; Co.</title>
+        <title>Sign In · MSD Bakes and Sweets</title>
       </Helmet>
 
       <Container className="py-12 max-w-md">

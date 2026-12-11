@@ -111,7 +111,7 @@ export function createApp() {
     app.get('/', (_req, res) => {
       res.json({
         data: {
-          service: 'Crumb & Co. API',
+          service: 'MSD Bakes and Sweets API',
           status: 'running',
           storefrontUrl: env.CLIENT_URL,
           health: '/api/v1/health'

@@ -147,7 +147,7 @@ export function ProductDetail() {
   return (
     <>
       <Helmet>
-        <title>{product.name} · Crumb &amp; Co.</title>
+        <title>{product.name} · MSD Bakes and Sweets</title>
       </Helmet>
 
       <Container className="py-8 pb-28 sm:pb-12">

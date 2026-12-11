@@ -25,13 +25,13 @@ export interface ISettings extends Document {
 const settingsSchema = new Schema<ISettings>(
   {
     key: { type: String, required: true, unique: true, default: 'default' },
-    brandName: { type: String, required: true, default: 'Crumb & Co.' },
+    brandName: { type: String, required: true, default: 'MSD Bakes and Sweets' },
     gstPercent: { type: Number, required: true, default: 5, min: 0, max: 50 },
     egglessSurchargePerKg: { type: Number, required: true, default: 10000, min: 0 },
     minOrderAmount: { type: Number, required: true, default: 30000, min: 0 },
     upi: {
       id: { type: String, required: true, default: 'bakery@upi' },
-      payeeName: { type: String, required: true, default: 'Crumb & Co. Bakery' },
+      payeeName: { type: String, required: true, default: 'MSD Bakes and Sweets' },
       qrImageUrl: { type: String, default: '' }
     },
     upiProofWindowMinutes: { type: Number, required: true, default: 30, min: 5 },

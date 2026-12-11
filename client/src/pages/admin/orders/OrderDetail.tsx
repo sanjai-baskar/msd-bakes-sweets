@@ -58,7 +58,7 @@ export function OrderDetail() {
   return (
     <>
       <Helmet>
-        <title>Order {order.orderNumber} · Crumb &amp; Co. Admin</title>
+        <title>Order {order.orderNumber} · MSD Bakes and Sweets</title>
       </Helmet>
 
       <div className="max-w-4xl space-y-6">

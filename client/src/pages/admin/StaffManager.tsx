@@ -68,7 +68,7 @@ export function StaffManager() {
   return (
     <>
       <Helmet>
-        <title>Staff Accounts · Crumb &amp; Co. Admin</title>
+        <title>Staff Accounts · MSD Bakes and Sweets</title>
       </Helmet>
 
       <div className="max-w-4xl space-y-6">

@@ -1,4 +1,4 @@
-# Crumb & Co. — Craft Bakery Ordering Platform
+# MSD Bakes and Sweets — Craft Bakery Ordering Platform
 
 Mobile-first bakery e-commerce and ordering web application with 3 branch support, per-branch inventory, Cash on Delivery (COD), manual UPI screenshot payment verification, and a role-scoped Staff & Admin panel.
 

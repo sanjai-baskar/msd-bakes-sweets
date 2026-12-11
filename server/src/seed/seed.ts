@@ -11,8 +11,8 @@ import { logger } from '../utils/logger';
 
 const DEFAULT_TIMINGS = [0, 1, 2, 3, 4, 5, 6].map((day) => ({
   day,
-  open: '09:00',
-  close: '21:00',
+  open: '06:00',
+  close: '23:00',
   closed: false
 }));
 
@@ -21,12 +21,12 @@ const DEFAULT_TIMINGS = [0, 1, 2, 3, 4, 5, 6].map((day) => ({
 // Putting crisp custom SVG / generated PNG/SVG assets in client/public/images/... guarantees zero broken external links offline or online!
 const BRANCH_DATA = [
   {
-    name: 'Main Street Branch',
+    name: 'Mylampatty Main Branch',
     slug: 'main-street',
-    address: { line1: '42 Main Street', city: 'Karur', pincode: '639001', lat: 10.9601, lng: 78.0766 },
-    phone: '+91 90000 00001',
+    address: { line1: 'Mylampatty', city: 'Karur', pincode: '621301', lat: 10.9601, lng: 78.0766 },
+    phone: '+91 98765 43210',
     timings: DEFAULT_TIMINGS,
-    servicePincodes: ['639001', '639002'],
+    servicePincodes: ['621301', '639001', '639002'],
     deliveryFee: 5000,
     freeDeliveryAbove: 80000,
     isActive: true
@@ -35,7 +35,7 @@ const BRANCH_DATA = [
     name: 'Market Road Branch',
     slug: 'market-road',
     address: { line1: '18 Market Road', city: 'Karur', pincode: '639003', lat: 10.9577, lng: 78.0819 },
-    phone: '+91 90000 00002',
+    phone: '+91 98765 43210',
     timings: DEFAULT_TIMINGS,
     servicePincodes: ['639003', '639004'],
     deliveryFee: 5000,
@@ -46,7 +46,7 @@ const BRANCH_DATA = [
     name: 'Bypass Branch',
     slug: 'bypass-branch',
     address: { line1: '7 Bypass Junction', city: 'Karur', pincode: '639005', lat: 10.9482, lng: 78.0688 },
-    phone: '+91 90000 00003',
+    phone: '+91 98765 43210',
     timings: DEFAULT_TIMINGS,
     servicePincodes: ['639005', '639006'],
     deliveryFee: 5000,
@@ -89,17 +89,17 @@ export async function seedDatabase(): Promise<void> {
   await Settings.findOneAndUpdate(
     { key: 'default' },
     {
+      $set: {
+        brandName: 'MSD Bakes and Sweets',
+        'upi.payeeName': 'MSD Bakes and Sweets'
+      },
       $setOnInsert: {
         key: 'default',
-        brandName: 'Crumb & Co.',
         gstPercent: 5,
         egglessSurchargePerKg: 10000,
         minOrderAmount: 30000,
-        upi: {
-          id: 'bakery@upi',
-          payeeName: 'Crumb & Co. Bakery',
-          qrImageUrl: ''
-        },
+        'upi.id': 'bakery@upi',
+        'upi.qrImageUrl': '',
         upiProofWindowMinutes: 30,
         maxProofAttempts: 3,
         codEnabled: true,

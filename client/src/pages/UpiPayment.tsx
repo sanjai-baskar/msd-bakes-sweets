@@ -128,7 +128,7 @@ export function UpiPayment() {
   return (
     <>
       <Helmet>
-        <title>UPI Payment — {order.orderNumber} · Crumb &amp; Co.</title>
+        <title>UPI Payment — {order.orderNumber} · MSD Bakes and Sweets</title>
       </Helmet>
 
       <Container className="py-8 max-w-3xl space-y-6">

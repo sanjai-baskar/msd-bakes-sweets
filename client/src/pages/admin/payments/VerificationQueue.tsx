@@ -38,7 +38,7 @@ export function VerificationQueue() {
   return (
     <>
       <Helmet>
-        <title>UPI Verification Queue · Crumb &amp; Co.</title>
+        <title>UPI Verification Queue · MSD Bakes and Sweets</title>
       </Helmet>
 
       <div className="space-y-5">

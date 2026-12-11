@@ -31,7 +31,7 @@ export function StockManager() {
   return (
     <>
       <Helmet>
-        <title>Branch Stock · Crumb &amp; Co.</title>
+        <title>Branch Stock · MSD Bakes and Sweets</title>
       </Helmet>
 
       <div className="space-y-5 max-w-4xl">

@@ -62,7 +62,7 @@ export function CategoryManager() {
   return (
     <>
       <Helmet>
-        <title>Categories · Crumb &amp; Co. Admin</title>
+        <title>Categories · MSD Bakes and Sweets</title>
       </Helmet>
 
       <div className="max-w-4xl space-y-6">

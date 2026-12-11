@@ -70,7 +70,7 @@ export function AdminLayout() {
       <aside className="hidden md:flex md:w-64 md:flex-col md:border-r md:border-line md:bg-cream-100/70">
         <div className="border-b border-line px-5 py-4">
           <Link to="/admin" className="font-display text-xl font-bold text-cocoa-900">
-            Crumb &amp; Co. Admin
+            MSD Bakes Admin
           </Link>
           <p className="mt-0.5 text-xs text-cocoa-700 capitalize">
             {user?.name} · {user?.role}
@@ -131,7 +131,7 @@ export function AdminLayout() {
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-cream-50 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <span className="font-display text-lg font-bold text-cocoa-900 md:hidden">
-              Crumb &amp; Co.
+              MSD Bakes and Sweets
             </span>
             {isAdmin && branches && (
               <div className="flex items-center gap-2">

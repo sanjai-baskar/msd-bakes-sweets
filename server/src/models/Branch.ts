@@ -31,8 +31,8 @@ export interface IBranch extends Document {
 const timingSchema = new Schema<IBranchTiming>(
   {
     day: { type: Number, min: 0, max: 6, required: true },
-    open: { type: String, required: true, default: '09:00' },
-    close: { type: String, required: true, default: '21:00' },
+    open: { type: String, required: true, default: '06:00' },
+    close: { type: String, required: true, default: '23:00' },
     closed: { type: Boolean, default: false }
   },
   { _id: false }

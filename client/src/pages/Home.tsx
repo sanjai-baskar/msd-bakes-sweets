@@ -29,7 +29,7 @@ export function Home() {
     queryFn: fetchBranches
   });
 
-  const brandName = config?.brandName || 'Crumb & Co.';
+  const brandName = config?.brandName || 'MSD Bakes and Sweets';
 
   return (
     <>
@@ -192,7 +192,7 @@ export function Home() {
             Our 3 Karur branches
           </h2>
           <p className="mt-1 text-sm text-cocoa-700">
-            Open daily 9:00 AM – 9:00 PM for pickup and local delivery.
+            Open daily 6:00 AM – 11:00 PM for pickup and local delivery.
           </p>
 
           <div className="mt-6 grid gap-4 md:grid-cols-3">
