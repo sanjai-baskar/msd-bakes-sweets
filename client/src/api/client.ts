@@ -1,0 +1,139 @@
+import { AuthUser, useAuthStore } from '../store/authStore';
+
+export const API_BASE = import.meta.env.VITE_API_URL || '/api/v1';
+
+export class ApiError extends Error {
+  status: number;
+  code: string;
+  fields?: Record<string, string>;
+
+  constructor(status: number, code: string, message: string, fields?: Record<string, string>) {
+    super(message);
+    this.status = status;
+    this.code = code;
+    this.fields = fields;
+  }
+}
+
+let refreshPromise: Promise<string | null> | null = null;
+
+export async function refreshSession(): Promise<string | null> {
+  if (refreshPromise) return refreshPromise;
+
+  refreshPromise = (async () => {
+    try {
+      const res = await fetch(`${API_BASE}/auth/refresh`, {
+        method: 'POST',
+        credentials: 'include'
+      });
+      if (!res.ok) {
+        useAuthStore.getState().clearSession();
+        return null;
+      }
+      const json = (await res.json()) as {
+        data: { accessToken: string; user: AuthUser };
+      };
+      useAuthStore.getState().setSession(json.data.accessToken, json.data.user);
+      return json.data.accessToken;
+    } catch {
+      useAuthStore.getState().clearSession();
+      return null;
+    } finally {
+      refreshPromise = null;
+    }
+  })();
+
+  return refreshPromise;
+}
+
+export async function apiFetch<T>(
+  path: string,
+  options: RequestInit & { skipAuthRefresh?: boolean } = {}
+): Promise<T> {
+  const { skipAuthRefresh, headers: customHeaders, body, ...rest } = options;
+  const token = useAuthStore.getState().accessToken;
+
+  const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
+  const headers: Record<string, string> = {
+    ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
+    ...(customHeaders as Record<string, string>),
+    ...(token ? { Authorization: `Bearer ${token}` } : {})
+  };
+
+  let res = await fetch(`${API_BASE}${path}`, {
+    ...rest,
+    headers,
+    body,
+    credentials: 'include'
+  });
+
+  if (res.status === 401 && !skipAuthRefresh && !path.startsWith('/auth/')) {
+    const newToken = await refreshSession();
+    if (newToken) {
+      res = await fetch(`${API_BASE}${path}`, {
+        ...rest,
+        headers: {
+          ...headers,
+          Authorization: `Bearer ${newToken}`
+        },
+        body,
+        credentials: 'include'
+      });
+    }
+  }
+
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = json?.error || {};
+    throw new ApiError(
+      res.status,
+      err.code || 'INTERNAL',
+      err.message || `Request failed (${res.status})`,
+      err.fields
+    );
+  }
+
+  return json.data as T;
+}
+
+export async function apiFetchWithMeta<T, M = Record<string, unknown>>(
+  path: string,
+  options: RequestInit = {}
+): Promise<{ data: T; meta: M }> {
+  const token = useAuthStore.getState().accessToken;
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    ...(options.headers as Record<string, string>),
+    ...(token ? { Authorization: `Bearer ${token}` } : {})
+  };
+
+  let res = await fetch(`${API_BASE}${path}`, {
+    ...options,
+    headers,
+    credentials: 'include'
+  });
+
+  if (res.status === 401 && !path.startsWith('/auth/')) {
+    const newToken = await refreshSession();
+    if (newToken) {
+      res = await fetch(`${API_BASE}${path}`, {
+        ...options,
+        headers: { ...headers, Authorization: `Bearer ${newToken}` },
+        credentials: 'include'
+      });
+    }
+  }
+
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = json?.error || {};
+    throw new ApiError(
+      res.status,
+      err.code || 'INTERNAL',
+      err.message || `Request failed (${res.status})`,
+      err.fields
+    );
+  }
+
+  return { data: json.data as T, meta: json.meta as M };
+}
