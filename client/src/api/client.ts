@@ -1,6 +1,13 @@
 import { AuthUser, useAuthStore } from '../store/authStore';
 
-export const API_BASE = import.meta.env.VITE_API_URL || '/api/v1';
+function normalizeApiBase(raw?: string): string {
+  const trimmed = (raw || '').trim().replace(/\/+$/, '');
+  if (!trimmed) return '/api/v1';
+  if (trimmed.endsWith('/api/v1')) return trimmed;
+  return `${trimmed}/api/v1`;
+}
+
+export const API_BASE = normalizeApiBase(import.meta.env.VITE_API_URL);
 
 // Origin of the backend when VITE_API_URL is an absolute URL (e.g. Render/Railway in production).
 // Empty string when using a relative API path (local dev proxy or same-origin deployment).
