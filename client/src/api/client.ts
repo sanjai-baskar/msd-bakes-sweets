@@ -28,7 +28,9 @@ export const API_ORIGIN = (() => {
 export function resolveMediaUrl(url?: string | null): string {
   if (!url) return '';
   if (/^(https?:|data:|blob:)/i.test(url) || url.startsWith('//')) return url;
-  if (url.startsWith('/') && API_ORIGIN) return `${API_ORIGIN}${url}`;
+  // Only backend-served media (/api/...) needs the API origin prefix.
+  // Frontend public assets (e.g. /images/*.svg) must stay on the current origin.
+  if (url.startsWith('/api/') && API_ORIGIN) return `${API_ORIGIN}${url}`;
   return url;
 }
 
