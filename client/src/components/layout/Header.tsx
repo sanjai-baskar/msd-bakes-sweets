@@ -80,6 +80,12 @@ export function Header() {
           <NavLink to="/about" className={navLinkClass}>
             Our Story
           </NavLink>
+          <NavLink
+            to={user && user.role !== 'customer' ? '/admin' : '/admin/login'}
+            className={navLinkClass}
+          >
+            Admin
+          </NavLink>
         </nav>
 
         <div className="flex items-center gap-2">

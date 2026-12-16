@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { fetchBranches, fetchPublicConfig } from '../../api/products';
+import { useAuthStore } from '../../store/authStore';
 import { useCartStore } from '../../store/cartStore';
 import { useUiStore } from '../../store/uiStore';
 import { Drawer } from '../ui/Drawer';
@@ -10,6 +11,8 @@ export function MobileNav() {
   const setOpen = useUiStore((s) => s.setMobileNavOpen);
   const branchId = useCartStore((s) => s.branchId);
   const setBranchId = useCartStore((s) => s.setBranchId);
+  const user = useAuthStore((s) => s.user);
+  const adminPath = user && user.role !== 'customer' ? '/admin' : '/admin/login';
 
   const { data: config } = useQuery({
     queryKey: ['public-config'],
@@ -31,7 +34,8 @@ export function MobileNav() {
     { to: '/order', label: 'Track Order' },
     { to: '/account/orders', label: 'My Orders' },
     { to: '/about', label: 'Our Story' },
-    { to: '/contact', label: 'Contact' }
+    { to: '/contact', label: 'Contact' },
+    { to: adminPath, label: 'Admin' }
   ];
 
   return (
