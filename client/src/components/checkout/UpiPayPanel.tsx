@@ -1,5 +1,6 @@
 import { Check, Copy, ExternalLink } from 'lucide-react';
 import { useState } from 'react';
+import { resolveMediaUrl } from '../../api/client';
 import { formatPaise } from '../../lib/money';
 import { Button } from '../ui/Button';
 
@@ -39,7 +40,7 @@ export function UpiPayPanel({
         {qrImageUrl && (
           <div className="shrink-0 rounded-card border border-line bg-cream-50 p-3 shadow-warm">
             <img
-              src={qrImageUrl}
+              src={resolveMediaUrl(qrImageUrl)}
               alt={`UPI QR code for ${payeeName}`}
               width={200}
               height={200}

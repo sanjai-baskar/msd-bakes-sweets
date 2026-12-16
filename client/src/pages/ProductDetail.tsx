@@ -3,6 +3,7 @@ import { ArrowLeft, Leaf, Minus, Plus, ShoppingBag, Star } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
+import { resolveMediaUrl } from '../api/client';
 import { CategoryDto, fetchBranches, fetchPriceQuote, fetchProductBySlug } from '../api/products';
 import { Container } from '../components/layout/Container';
 import { EgglessToggle } from '../components/product/EgglessToggle';
@@ -130,7 +131,7 @@ export function ProductDetail() {
       productId: product._id,
       productSlug: product.slug,
       productName: product.name,
-      imageUrl: product.images[0]?.url || '/images/cat-cakes.svg',
+      imageUrl: resolveMediaUrl(product.images[0]?.url) || '/images/cat-cakes.svg',
       variantId: selectedVariant._id,
       variantLabel: selectedVariant.label,
       weightKg: selectedVariant.weightKg,
@@ -164,7 +165,9 @@ export function ProductDetail() {
           <div className="lg:col-span-6 space-y-3">
             <div className="aspect-[4/5] overflow-hidden rounded-card border border-line bg-cream-100 shadow-warm">
               <img
-                src={product.images[activeImgIdx]?.url || '/images/cat-cakes.svg'}
+                src={
+                  resolveMediaUrl(product.images[activeImgIdx]?.url) || '/images/cat-cakes.svg'
+                }
                 alt={product.images[activeImgIdx]?.alt || product.name}
                 width={600}
                 height={750}
@@ -182,7 +185,11 @@ export function ProductDetail() {
                       i === activeImgIdx ? 'border-terracotta-500' : 'border-line'
                     }`}
                   >
-                    <img src={img.url} alt={img.alt} className="h-full w-full object-cover" />
+                    <img
+                      src={resolveMediaUrl(img.url)}
+                      alt={img.alt}
+                      className="h-full w-full object-cover"
+                    />
                   </button>
                 ))}
               </div>

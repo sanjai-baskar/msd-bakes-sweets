@@ -10,7 +10,7 @@ import {
   saveAdminProduct,
   uploadAdminProductImages
 } from '../../../api/admin';
-import { ApiError } from '../../../api/client';
+import { ApiError, resolveMediaUrl } from '../../../api/client';
 import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Input';
 import { useUiStore } from '../../../store/uiStore';
@@ -390,7 +390,7 @@ export function ProductEditor() {
               {images.map((img, i) => (
                 <div key={img.url + i} className="rounded-control border border-line p-2 space-y-2">
                   <img
-                    src={img.url}
+                    src={resolveMediaUrl(img.url)}
                     alt={img.alt}
                     className="aspect-[4/5] w-full rounded object-cover bg-cream-100"
                   />

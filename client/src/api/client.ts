@@ -2,6 +2,29 @@ import { AuthUser, useAuthStore } from '../store/authStore';
 
 export const API_BASE = import.meta.env.VITE_API_URL || '/api/v1';
 
+// Origin of the backend when VITE_API_URL is an absolute URL (e.g. Render/Railway in production).
+// Empty string when using a relative API path (local dev proxy or same-origin deployment).
+export const API_ORIGIN = (() => {
+  if (/^https?:\/\//i.test(API_BASE)) {
+    try {
+      return new URL(API_BASE).origin;
+    } catch {
+      return '';
+    }
+  }
+  return '';
+})();
+
+// Backend media URLs (uploaded product images, payment proofs) are returned as
+// relative `/api/v1/...` paths. When the frontend is hosted on a different
+// origin (Vercel), prefix them with the API origin so they resolve correctly.
+export function resolveMediaUrl(url?: string | null): string {
+  if (!url) return '';
+  if (/^(https?:|data:|blob:)/i.test(url) || url.startsWith('//')) return url;
+  if (url.startsWith('/') && API_ORIGIN) return `${API_ORIGIN}${url}`;
+  return url;
+}
+
 export class ApiError extends Error {
   status: number;
   code: string;

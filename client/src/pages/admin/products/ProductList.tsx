@@ -3,7 +3,7 @@ import { Edit, Plus, Trash2 } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { deleteAdminProduct, fetchAdminProducts } from '../../../api/admin';
-import { ApiError } from '../../../api/client';
+import { ApiError, resolveMediaUrl } from '../../../api/client';
 import { CategoryDto } from '../../../api/products';
 import { Badge } from '../../../components/ui/Badge';
 import { Button } from '../../../components/ui/Button';
@@ -70,7 +70,7 @@ export function ProductList() {
                       <td className="p-3 font-semibold text-cocoa-900">
                         <div className="flex items-center gap-3">
                           <img
-                            src={p.images[0]?.url || '/images/cat-cakes.svg'}
+                            src={resolveMediaUrl(p.images[0]?.url) || '/images/cat-cakes.svg'}
                             alt={p.name}
                             className="h-12 w-10 rounded-control object-cover bg-cream-100"
                           />

@@ -1,5 +1,6 @@
 import { Leaf, Plus, Sparkles, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { resolveMediaUrl } from '../../api/client';
 import { ProductDto } from '../../api/products';
 import { formatPaise } from '../../lib/money';
 import { useCartStore } from '../../store/cartStore';
@@ -11,7 +12,7 @@ export function ProductCard({ product }: { product: ProductDto }) {
   const addToast = useUiStore((s) => s.addToast);
   const setCartDrawerOpen = useUiStore((s) => s.setCartDrawerOpen);
 
-  const image = product.images[0]?.url || '/images/cat-cakes.svg';
+  const image = resolveMediaUrl(product.images[0]?.url) || '/images/cat-cakes.svg';
   const imageAlt = product.images[0]?.alt || product.name;
   const defaultVariant = product.variants?.[0];
   const isAvailableAtBranch = product.branchAvailability

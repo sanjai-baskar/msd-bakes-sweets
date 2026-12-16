@@ -1,4 +1,5 @@
 import { Leaf, Minus, Plus, Trash2 } from 'lucide-react';
+import { resolveMediaUrl } from '../../api/client';
 import { formatPaise } from '../../lib/money';
 import { CartItem } from '../../store/cartStore';
 
@@ -23,7 +24,7 @@ export function CartLine({
     >
       <div className="flex gap-3">
         <img
-          src={item.imageUrl}
+          src={resolveMediaUrl(item.imageUrl)}
           alt={item.productName}
           width={72}
           height={90}

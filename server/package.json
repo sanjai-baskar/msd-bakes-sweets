@@ -2,11 +2,15 @@
   "name": "bakery-server",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
     "seed": "tsx src/seed/seed.ts",
+    "seed:prod": "node dist/seed/seed.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "tsc --noEmit",

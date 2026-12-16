@@ -22,7 +22,9 @@ function setRefreshCookie(res: any, token: string): void {
   res.cookie(REFRESH_COOKIE_NAME, token, {
     httpOnly: true,
     secure: env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    // In production the frontend (Vercel) and API (Render/Railway) are on
+    // different sites, so the cookie must be SameSite=None to be sent cross-site.
+    sameSite: env.NODE_ENV === 'production' ? 'none' : 'lax',
     maxAge: parseDurationMs(env.REFRESH_TOKEN_TTL),
     path: '/api/v1/auth'
   });
@@ -32,7 +34,7 @@ function clearRefreshCookie(res: any): void {
   res.clearCookie(REFRESH_COOKIE_NAME, {
     httpOnly: true,
     secure: env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    sameSite: env.NODE_ENV === 'production' ? 'none' : 'lax',
     path: '/api/v1/auth'
   });
 }

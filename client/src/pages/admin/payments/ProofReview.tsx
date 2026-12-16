@@ -13,7 +13,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { fetchAdminProofDetail, verifyAdminProof } from '../../../api/admin';
-import { ApiError } from '../../../api/client';
+import { ApiError, resolveMediaUrl } from '../../../api/client';
 import { Badge } from '../../../components/ui/Badge';
 import { Button } from '../../../components/ui/Button';
 import { Modal } from '../../../components/ui/Modal';
@@ -174,7 +174,7 @@ export function ProofReview() {
             <div className="h-[520px] overflow-auto rounded-control border border-line bg-cream-50 flex items-center justify-center p-4">
               {proof.signedImageUrl && (
                 <img
-                  src={proof.signedImageUrl}
+                  src={resolveMediaUrl(proof.signedImageUrl)}
                   alt={`UPI screenshot for ${order.orderNumber}`}
                   style={{
                     transform: `scale(${zoom}) rotate(${rotation}deg)`,

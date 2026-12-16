@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useNavigate } from 'react-router-dom';
 import { fetchAdminProofs } from '../../../api/admin';
+import { resolveMediaUrl } from '../../../api/client';
 import { OrderDto } from '../../../api/orders';
 import { Badge } from '../../../components/ui/Badge';
 import { EmptyState } from '../../../components/ui/EmptyState';
@@ -113,7 +114,7 @@ export function VerificationQueue() {
                       <td className="p-3">
                         {proof.thumbnailUrl && (
                           <img
-                            src={proof.thumbnailUrl}
+                            src={resolveMediaUrl(proof.thumbnailUrl)}
                             alt={`Proof for ${order?.orderNumber}`}
                             className="h-14 w-12 rounded-control border border-line object-cover bg-cream-50"
                           />
