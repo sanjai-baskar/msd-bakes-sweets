@@ -23,6 +23,7 @@ const OrderTracking = lazy(() =>
 );
 const Login = lazy(() => import('../pages/Login').then((m) => ({ default: m.Login })));
 const Orders = lazy(() => import('../pages/Orders').then((m) => ({ default: m.Orders })));
+const Profile = lazy(() => import('../pages/Profile').then((m) => ({ default: m.Profile })));
 const Branches = lazy(() => import('../pages/Branches').then((m) => ({ default: m.Branches })));
 const StaticPage = lazy(() =>
   import('../pages/Static').then((m) => ({ default: m.StaticPage }))
@@ -113,6 +114,7 @@ export function AppRouter() {
             <Route path="/order/:orderNumber" element={<OrderTracking />} />
             <Route path="/account/login" element={<Login />} />
             <Route path="/account/orders" element={<Orders />} />
+            <Route path="/account/profile" element={<Profile />} />
             <Route path="/branches" element={<Branches />} />
             <Route path="/about" element={<StaticPage type="about" />} />
             <Route path="/contact" element={<StaticPage type="contact" />} />

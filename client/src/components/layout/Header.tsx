@@ -114,7 +114,7 @@ export function Header() {
             to={
               user
                 ? user.role === 'customer'
-                  ? '/account/orders'
+                  ? '/account/profile'
                   : '/admin'
                 : '/account/login'
             }
@@ -123,7 +123,7 @@ export function Header() {
           >
             <User className="h-5 w-5" aria-hidden="true" />
             <span className="hidden lg:inline">
-              {user ? (user.role === 'customer' ? 'Orders' : 'Admin') : 'Sign in'}
+              {user ? (user.role === 'customer' ? 'Account' : 'Admin') : 'Sign in'}
             </span>
           </Link>
 

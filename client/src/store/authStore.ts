@@ -1,5 +1,15 @@
 import { create } from 'zustand';
 
+export interface UserAddress {
+  id?: string;
+  label?: string;
+  line1: string;
+  line2?: string;
+  city: string;
+  pincode: string;
+  landmark?: string;
+}
+
 export interface AuthUser {
   id: string;
   name: string;
@@ -8,6 +18,7 @@ export interface AuthUser {
   role: 'customer' | 'staff' | 'admin';
   branchId?: string;
   mustChangePassword?: boolean;
+  addresses?: UserAddress[];
 }
 
 interface AuthState {

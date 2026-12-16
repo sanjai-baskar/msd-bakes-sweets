@@ -1,6 +1,7 @@
 import mongoose, { Schema, Types } from 'mongoose';
 import { IBranch } from '../models/Branch';
 import { IOrder, Order, OrderStatus } from '../models/Order';
+import { User } from '../models/User';
 import { AppError } from '../utils/errors';
 import { logger } from '../utils/logger';
 import { generateTrackingToken } from '../utils/tokens';
@@ -209,6 +210,44 @@ export async function createOrder(input: CreateOrderInput): Promise<{
         ? new Date(Date.now() + settings.upiProofWindowMinutes * 60 * 1000)
         : undefined
     });
+
+    // Persist the customer's personal details and delivery address on their
+    // account so the next checkout is pre-filled and the profile stays current.
+    if (input.userId) {
+      try {
+        const user = await User.findById(input.userId);
+        if (user && user.role === 'customer') {
+          if (input.guest.name) user.name = input.guest.name;
+          if (input.fulfilment === 'delivery' && input.address) {
+            const addr = input.address;
+            const existing = user.addresses[0];
+            if (existing) {
+              existing.line1 = addr.line1;
+              existing.line2 = addr.line2 || '';
+              existing.city = addr.city;
+              existing.pincode = addr.pincode;
+              existing.landmark = addr.landmark || '';
+              if (!existing.label) existing.label = 'Home';
+            } else {
+              user.addresses.push({
+                label: 'Home',
+                line1: addr.line1,
+                line2: addr.line2,
+                city: addr.city,
+                pincode: addr.pincode,
+                landmark: addr.landmark
+              });
+            }
+          }
+          await user.save();
+        }
+      } catch (profileErr) {
+        logger.warn(
+          { err: profileErr, userId: input.userId },
+          'Could not sync order details to customer profile'
+        );
+      }
+    }
 
     return {
       order,

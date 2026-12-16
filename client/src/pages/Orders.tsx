@@ -42,12 +42,32 @@ export function Orders() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="font-display text-3xl font-bold text-cocoa-900">Your Orders</h1>
-            {user?.phone && <p className="text-sm text-cocoa-700">Signed in as {user.phone}</p>}
+            {user && (
+              <p className="text-sm text-cocoa-700">
+                Signed in as {user.name}
+                {user.phone ? ` · ${user.phone.replace(/^\+91/, '')}` : ''}
+              </p>
+            )}
           </div>
           <Button variant="secondary" size="sm" onClick={() => logout()}>
             <LogOut className="h-4 w-4" aria-hidden="true" />
             Sign out
           </Button>
+        </div>
+
+        <div className="flex gap-1 rounded-control bg-cream-100 p-1">
+          <Link
+            to="/account/profile"
+            className="flex-1 rounded-control px-4 py-2.5 text-center text-sm font-semibold text-cocoa-700 hover:text-cocoa-900"
+          >
+            Profile &amp; Address
+          </Link>
+          <Link
+            to="/account/orders"
+            className="flex-1 rounded-control bg-white px-4 py-2.5 text-center text-sm font-semibold text-cocoa-900 shadow-warm"
+          >
+            My Orders
+          </Link>
         </div>
 
         {isLoading ? (
@@ -59,7 +79,7 @@ export function Orders() {
           <EmptyState
             icon={<ShoppingBag className="h-6 w-6" />}
             title="No orders yet"
-            description="When you place an order using your phone number, it will appear here."
+            description="When you place an order while signed in (or using your registered mobile number), it will appear here."
             action={
               <Link to="/shop">
                 <Button>Browse menu</Button>

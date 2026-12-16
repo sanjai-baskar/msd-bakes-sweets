@@ -1,8 +1,17 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { AlertCircle, Banknote, QrCode, ShoppingBag, Store, Truck } from 'lucide-react';
+import {
+  AlertCircle,
+  Banknote,
+  CheckCircle2,
+  QrCode,
+  ShoppingBag,
+  Store,
+  Truck
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useNavigate } from 'react-router-dom';
+import { refreshAuthProfile } from '../api/auth';
 import { ApiError } from '../api/client';
 import { createOrder, validateCart } from '../api/orders';
 import { fetchBranches, fetchPublicConfig, suggestBranchByPincode } from '../api/products';
@@ -29,15 +38,16 @@ export function Checkout() {
   const { data: config } = useQuery({ queryKey: ['public-config'], queryFn: fetchPublicConfig });
 
   const activeBranchId = branchId || branches?.[0]?._id || '';
+  const savedAddress = user?.addresses?.[0];
 
   const [fulfilment, setFulfilment] = useState<'delivery' | 'pickup'>('delivery');
   const [name, setName] = useState(user?.name || '');
   const [phone, setPhone] = useState(user?.phone?.replace(/^\+91/, '') || '');
-  const [line1, setLine1] = useState('');
-  const [line2, setLine2] = useState('');
-  const [city, setCity] = useState('Karur');
-  const [pincode, setPincode] = useState('621301');
-  const [landmark, setLandmark] = useState('');
+  const [line1, setLine1] = useState(savedAddress?.line1 || '');
+  const [line2, setLine2] = useState(savedAddress?.line2 || '');
+  const [city, setCity] = useState(savedAddress?.city || 'Karur');
+  const [pincode, setPincode] = useState(savedAddress?.pincode || '621301');
+  const [landmark, setLandmark] = useState(savedAddress?.landmark || '');
   const [scheduledFor, setScheduledFor] = useState(() => getDefaultScheduledSlot(24));
   const [paymentMethod, setPaymentMethod] = useState<'cod' | 'upi'>('cod');
   const [customerNote, setCustomerNote] = useState('');
@@ -50,6 +60,22 @@ export function Checkout() {
       setBranchId(branches[0]._id);
     }
   }, [branchId, branches, setBranchId]);
+
+  // When a signed-in customer's session loads (e.g. after a page refresh),
+  // pre-fill checkout with the personal details saved on their account.
+  useEffect(() => {
+    if (!user) return;
+    setName(user.name || '');
+    setPhone(user.phone?.replace(/^\+91/, '') || '');
+    const addr = user.addresses?.[0];
+    if (addr) {
+      setLine1(addr.line1);
+      setLine2(addr.line2 || '');
+      setCity(addr.city);
+      setPincode(addr.pincode);
+      setLandmark(addr.landmark || '');
+    }
+  }, [user?.id]);
 
   useEffect(() => {
     if (pincode.length === 6) {
@@ -88,6 +114,8 @@ export function Checkout() {
     mutationFn: createOrder,
     onSuccess: (res) => {
       clearCart();
+      // The backend saves these personal details/address to the logged-in account.
+      if (user) void refreshAuthProfile().catch(() => {});
       if (res.next === 'upi_payment') {
         navigate(
           `/checkout/upi/${res.order.orderNumber}?token=${encodeURIComponent(res.trackingToken)}`
@@ -189,9 +217,24 @@ export function Checkout() {
 
       <Container className="py-8">
         <h1 className="font-display text-3xl font-bold text-cocoa-900">Checkout</h1>
-        <p className="mt-1 text-sm text-cocoa-700">
-          No account needed. Enter your details and choose Cash on Delivery or UPI.
-        </p>
+        {user && user.role === 'customer' ? (
+          <p className="mt-2 flex items-center gap-2 rounded-control bg-sage-100 px-3 py-2 text-sm text-cocoa-900">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-sage-500" aria-hidden="true" />
+            <span>
+              Signed in as <strong>{user.name}</strong>
+              {user.phone ? ` (${user.phone.replace(/^\+91/, '')})` : ''} — your details and address
+              are saved to your account.
+            </span>
+          </p>
+        ) : (
+          <p className="mt-1 text-sm text-cocoa-700">
+            No account needed, or{' '}
+            <Link to="/account/login" className="font-semibold text-terracotta-600 hover:underline">
+              sign in / create an account
+            </Link>{' '}
+            to save your details and keep all your orders in one place.
+          </p>
+        )}
 
         <form onSubmit={handleSubmit} className="mt-6 grid gap-8 lg:grid-cols-12" noValidate>
           <div className="space-y-6 lg:col-span-7">

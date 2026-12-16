@@ -32,7 +32,11 @@ export function MobileNav() {
     { to: '/shop/hampers', label: 'Hampers' },
     { to: '/branches', label: 'Our Branches' },
     { to: '/order', label: 'Track Order' },
-    { to: '/account/orders', label: 'My Orders' },
+    { to: user && user.role === 'customer' ? '/account/orders' : '/account/login',
+      label: user && user.role === 'customer' ? 'My Orders' : 'Sign In / Create Account' },
+    ...(user && user.role === 'customer'
+      ? [{ to: '/account/profile', label: 'My Account' }]
+      : []),
     { to: '/about', label: 'Our Story' },
     { to: '/contact', label: 'Contact' },
     { to: adminPath, label: 'Admin' }
